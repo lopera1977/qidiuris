@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>QUIDIURIS · Plataforma Jurídica Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #000000; min-height: 100vh; font-size: 14px; color: #ffffff; }
+        :root { --primary: #C89B00; --primary-dark: #A07D00; --gray-light: #1a1a1a; --gray-border: #2a2a2a; --gray-text: #888888; --danger: #dc3545; --success: #28a745; --warning: #ffc107; --info: #17a2b8; }
+        .hidden { display: none !important; }
+
+        #homePage { display: block; }
+        .top-header { background: #000; border-bottom: 1px solid var(--gray-border); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+        .menu-superior-1 { padding: 10px 5%; display: flex; justify-content: flex-end; gap: 30px; border-bottom: 1px solid var(--gray-border); background: #000; flex-wrap: wrap; }
+        .menu-superior-1 a { color: #ccc; text-decoration: none; font-size: 0.8rem; transition: color 0.3s; cursor: pointer; }
+        .menu-superior-1 a:hover { color: var(--primary); }
+        .menu-superior-2 { padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; background: #000; }
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo-icon { width: 40px; height: 40px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #000; }
+        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        .nav-item { position: relative; cursor: pointer; font-weight: 600; color: var(--primary); transition: opacity 0.3s; font-size: 1rem; }
+        .nav-item:hover { opacity: 0.8; }
+        .submenu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: #1a1a1a; border: 1px solid var(--gray-border); border-radius: 12px; min-width: 180px; display: none; z-index: 100; margin-top: 10px; }
+        .submenu.active { display: block; }
+        .submenu a { display: block; padding: 10px 20px; color: #e0e0e0; text-decoration: none; transition: background 0.3s; text-align: center; cursor: pointer; }
+        .submenu a:hover { background: var(--primary); color: #000; }
+        .hero { min-height: 80vh; position: relative; display: flex; align-items: center; justify-content: center; margin-top: 110px; padding: 60px 5%; }
+        .hero-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: brightness(0.45); }
+        .hero-buttons { text-align: center; z-index: 1; }
+        .btn-login-main { background: var(--primary); color: #000; border: none; padding: 16px 48px; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin: 10px; transition: all 0.3s; }
+        .btn-login-main:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(200,155,0,0.3); }
+        .btn-guide { background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 16px 48px; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin: 10px; transition: all 0.3s; }
+        .btn-guide:hover { background: rgba(200,155,0,0.15); transform: translateY(-2px); }
+        .semanario-section { padding: 60px 5%; background: #0f0f0f; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; color: var(--primary); }
+        .flash-news { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .news-card { background: #161616; border-radius: 16px; overflow: hidden; border: 1px solid var(--gray-border); transition: all 0.3s; }
+        .news-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .news-card img { width: 100%; height: 200px; object-fit: cover; }
+        .news-content { padding: 20px; }
+        .news-title { font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
+        .news-excerpt { color: var(--gray-text); margin-bottom: 15px; line-height: 1.5; }
+        .read-more { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+        .footer { padding: 60px 5% 30px; background: #000; border-top: 1px solid var(--gray-border); }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { margin-bottom: 20px; color: var(--primary); }
+        .footer-col a { display: block; color: #aaa; text-decoration: none; margin-bottom: 12px; transition: color 0.3s; cursor: pointer; }
+        .footer-col a:hover { color: var(--primary); }
+        .footer-bottom { text-align: center; padding-top: 40px; margin-top: 40px; border-top: 1px solid var(--gray-border); color: #777; font-size: 0.8rem; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; align-items: center; justify-content: center; overflow-y: auto; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { background: #1a1a1a; width: 90%; max-width: 550px; max-height: 80vh; overflow-y: auto; border-radius: 20px; padding: 24px; border: 1px solid var(--primary); }
+        .modal-card h2, .modal-card h3 { color: var(--primary); margin-bottom: 16px; }
+        .modal-card input, .modal-card select, .modal-card textarea { width: 100%; padding: 12px; margin-bottom: 14px; background: #000; border: 1px solid var(--gray-border); border-radius: 12px; color: #fff; }
+        .modal-buttons { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+        .btn-modal-primary { background: var(--primary); color: #000; border: none; padding: 12px 24px; border-radius: 40px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-modal-primary:hover { opacity: 0.8; transform: translateY(-2px); }
+        .btn-modal-secondary { background: transparent; border: 1px solid #555; color: #fff; padding: 12px 24px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-modal-secondary:hover { border-color: var(--primary); color: var(--primary); }
+        .close-modal { float: right; font-size: 28px; cursor: pointer; color: #aaa; transition: 0.2s; }
+        .close-modal:hover { color: var(--primary); }
+
+        .module-container { display: none; }
+        .module-container.active { display: block; }
+        .dashboard { display: flex; flex-direction: column; min-height: 100vh; background: #000; }
+        .sidebar { background: #000; border-bottom: 1px solid var(--gray-border); padding: 16px; position: sticky; top: 0; z-index: 100; }
+        .profile-card { display: flex; align-items: center; gap: 12px; background: #1a1a1a; border-radius: 16px; padding: 12px; border: 1px solid var(--gray-border); margin-bottom: 16px; }
+        .profile-avatar { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #000; }
+        .profile-info { flex: 1; }
+        .profile-name { font-size: 1rem; font-weight: 700; color: #fff; }
+        .profile-id { font-size: 0.7rem; color: var(--gray-text); }
+        .profile-badge { display: inline-block; padding: 2px 8px; background: var(--primary); border-radius: 20px; font-size: 0.65rem; color: #000; font-weight: 600; }
+        .users-section { margin-bottom: 16px; }
+        .users-section h4 { font-size: 0.75rem; margin-bottom: 8px; color: var(--gray-text); }
+        .user-list { display: flex; gap: 12px; overflow-x: auto; }
+        .user-item { display: flex; flex-direction: column; align-items: center; min-width: 60px; }
+        .user-avatar { width: 40px; height: 40px; background: #1a1a1a; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--primary); color: var(--primary); }
+        .user-name { font-size: 0.7rem; margin-top: 4px; }
+        .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; }
+        .dot-online { background: var(--primary); }
+        .dot-offline { background: #555; }
+        .btn-home, .btn-logout { width: 100%; padding: 12px; background: #000; border-radius: 40px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+        .btn-home { color: var(--primary); border: 2px solid var(--primary); }
+        .btn-logout { color: #ff4444; border: 2px solid #ff4444; }
+        .btn-debate { width: 100%; padding: 12px; background: #000; color: var(--primary); border: 2px solid var(--primary); border-radius: 40px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+        .main-content { flex: 1; padding: 16px; }
+        .top-buttons { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .top-btn { flex: 1; padding: 10px; background: #000; border: 1px solid var(--gray-border); border-radius: 40px; cursor: pointer; text-align: center; color: #fff; }
+        .top-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+        .service-buttons { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .service-btn { flex: 1; padding: 12px 8px; background: #000; border: 1px solid var(--gray-border); border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .service-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .service-btn i { font-size: 1.6rem; color: var(--primary); }
+        .service-btn span { font-size: 0.7rem; display: block; margin-top: 6px; color: #fff; }
+        .dynamic-area { background: #0a0a0a; border-radius: 16px; padding: 16px; min-height: 500px; border: 1px solid var(--gray-border); overflow-y: auto; }
+
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+        .admin-table th, .admin-table td { padding: 10px 6px; text-align: left; border-bottom: 1px solid var(--gray-border); }
+        .admin-table th { color: var(--primary); font-weight: 700; }
+        .action-btn { padding: 4px 10px; border: none; border-radius: 12px; font-size: 0.6rem; cursor: pointer; margin: 2px; font-weight: 600; }
+        .btn-edit { background: var(--info); color: #fff; }
+        .btn-disable { background: var(--warning); color: #000; }
+        .btn-remove { background: var(--danger); color: #fff; }
+        .btn-validate { background: var(--success); color: #fff; }
+        .btn-invalidate { background: var(--danger); color: #fff; }
+        .btn-moderar { background: var(--info); color: #fff; }
+        .btn-nao-moderar { background: var(--warning); color: #000; }
+        .btn-confirmar { background: var(--success); color: #fff; }
+        .btn-reagendar { background: var(--warning); color: #000; }
+        .btn-excluir { background: var(--danger); color: #fff; }
+        .btn-actualizar { background: var(--primary); color: #000; border: none; padding: 10px 24px; border-radius: 40px; font-weight: 700; cursor: pointer; transition: 0.2s; margin-top: 20px; }
+        .btn-actualizar:hover { opacity: 0.8; transform: translateY(-2px); }
+        .status-marcada { color: var(--success); font-weight: 600; }
+        .status-pendente { color: var(--warning); font-weight: 600; }
+        .status-remarcada { color: var(--info); font-weight: 600; }
+        .status-rejeitada { color: var(--danger); font-weight: 600; }
+
+        .guide-page { background: var(--primary); color: #000; min-height: 100vh; padding: 100px 5% 60px; }
+        .guide-page h1 { text-align: center; margin-bottom: 30px; font-size: 2rem; }
+        .guide-characters { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        .guide-character-btn { background: #000; color: var(--primary); border: 2px solid #000; padding: 12px; border-radius: 40px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
+        .guide-character-btn:hover { background: var(--primary-dark); color: #000; border-color: #fff; }
+        .back-home-btn { background: #000; color: var(--primary); border: none; padding: 12px 30px; border-radius: 40px; font-weight: 700; cursor: pointer; margin-bottom: 30px; display: inline-block; }
+        .book-list { max-height: 400px; overflow-y: auto; margin-top: 15px; }
+        .book-item { background: #0a0a0a; border-radius: 16px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border: 1px solid #2a2a2a; }
+        .btn-small { background: var(--primary); color: #000; border: none; padding: 8px 16px; border-radius: 30px; font-weight: 600; cursor: pointer; margin-left: 8px; }
+        .btn-small-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 8px 16px; border-radius: 30px; font-weight: 600; cursor: pointer; }
+
+        .notification-bell { position: fixed; bottom: 20px; right: 20px; background: var(--primary); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 200; box-shadow: 0 4px 15px rgba(200,155,0,0.3); }
+        .notification-bell i { font-size: 24px; color: #000; }
+        .notification-badge { position: absolute; top: -5px; right: -5px; background: #dc3545; color: #fff; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+        .notification-window { position: fixed; bottom: 80px; right: 20px; width: 300px; background: #1a1a1a; border: 1px solid var(--primary); border-radius: 12px; display: none; z-index: 199; }
+        .notification-window.active { display: block; }
+        .notification-header { padding: 12px; background: var(--primary); color: #000; font-weight: 600; border-radius: 12px 12px 0 0; }
+        .notification-list { max-height: 300px; overflow-y: auto; }
+        .notification-item { padding: 12px; border-bottom: 1px solid var(--gray-border); cursor: pointer; transition: background 0.2s; }
+        .notification-item:hover { background: #2a2a2a; }
+
+        /* JOGO */
+        .game-container { background: #0a0a0a; border-radius: 16px; padding: 20px; }
+        .game-header { text-align: center; margin-bottom: 24px; }
+        .game-header h2 { color: var(--primary); }
+        .selection-screen { background: #1a1a1a; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+        .tribunal-grid, .personagem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+        .game-option-btn { background: #000; border: 2px solid var(--gray-border); color: #fff; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .game-option-btn:hover { border-color: var(--primary); }
+        .game-option-btn.selected { background: var(--primary); color: #000; border-color: var(--primary); }
+        .quiz-header { display: flex; justify-content: space-between; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--gray-border); }
+        .quiz-level, .quiz-score { font-weight: 600; }
+        .timer { color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+        .quiz-case { background: #1a1a1a; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+        .quiz-question { font-size: 1rem; margin: 16px 0; font-weight: 600; }
+        .alternativas { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+        .alternativa { display: flex; align-items: center; gap: 12px; background: #1a1a1a; padding: 12px; border-radius: 12px; cursor: pointer; transition: background 0.2s; }
+        .alternativa:hover { background: #2a2a2a; }
+        .alternativa input { accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer; }
+        .alternativa label { flex: 1; cursor: pointer; }
+        .feedback-area { background: #1a1a1a; border-radius: 12px; padding: 16px; margin-top: 16px; }
+        .feedback-correct { color: var(--success); }
+        .feedback-wrong { color: var(--danger); }
+        .next-btn, .restart-btn { background: var(--primary); color: #000; border: none; padding: 12px 24px; border-radius: 40px; font-weight: 600; cursor: pointer; margin-top: 16px; width: 100%; }
+
+        @media (max-width: 700px) { .menu-superior-2 { flex-direction: column; align-items: center; } .hero { margin-top: 180px; } .flash-news { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+    <div class="top-header">
+        <div class="menu-superior-1">
+            <a id="homeMenuBtn">HOME</a>
+            <a onclick="openModal('about')">Acerca</a>
+            <a onclick="openModal('terms')">Termos</a>
+            <a onclick="openModal('contacts')">Contactos</a>
+        </div>
+        <div class="menu-superior-2">
+            <div class="logo" onclick="goHome()">
+                <div class="logo-icon">Q</div>
+                <div class="logo-text">QUIDIURIS<span>.</span></div>
+            </div>
+            <div class="nav-links">
+                <div class="nav-item" onclick="scrollToSemanario()">Semanário Judicial</div>
+                <div class="nav-item" onclick="toggleSubmenu('servicosSubmenu')">Serviços ▼
+                    <div id="servicosSubmenu" class="submenu">
+                        <a onclick="showServiceModal('consultoria')">Consultoria</a>
+                        <a onclick="showServiceModal('mentoria')">Mentoria</a>
+                        <a onclick="showServiceModal('livraria')">Livraria</a>
+                        <a onclick="openModal('login')">Fórum & Debates</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="homeContent">
+        <div class="hero">
+            <div class="hero-image">
+                <img src="https://images.pexels.com/photos/6077326/pexels-photo-6077326.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Justiça">
+            </div>
+            <div class="hero-buttons">
+                <button class="btn-login-main" onclick="openModal('login')">Regista-se / Login</button>
+                <button class="btn-guide" id="openGuideBtn">Guia Jurídico</button>
+            </div>
+        </div>
+        <div class="semanario-section" id="semanarioSection">
+            <h2 class="section-title">📰 SEMANÁRIO JUDICIAL</h2>
+            <div class="flash-news" id="newsContainer"></div>
+        </div>
+    </div>
+
+    <footer class="footer" id="mainFooter">
+        <div class="footer-content">
+            <div class="footer-col"><h4>QUIDIURIS</h4><p>Plataforma jurídica completa para Angola.</p></div>
+            <div class="footer-col"><h4>Links</h4><a onclick="openModal('about')">Acerca</a><a onclick="openModal('terms')">Termos</a><a onclick="openModal('contacts')">Contactos</a></div>
+            <div class="footer-col"><h4>Serviços</h4><a onclick="showServiceModal('consultoria')">Consultoria</a><a onclick="showServiceModal('mentoria')">Mentoria</a><a onclick="showServiceModal('livraria')">Livraria</a></div>
+            <div class="footer-col"><h4>Contacto</h4><a>info@quidiuris.ao</a><a>+244 927 868 684</a><a>+244 924 248 652</a><a>+244 923 818 080</a></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 QUIDIURIS - Todos os direitos reservados.</p></div>
+    </footer>
+</div>
+
+<div id="servicePageContainer" style="display: none;"></div>
+<div id="guidePageContainer" style="display: none;"></div>
+<div id="modalContainer"></div>
+
+<!-- MÓDULOS -->
+<div id="module-admin" class="module-container">
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar"><i class="fas fa-user-cog"></i></div>
+                <div class="profile-info"><div class="profile-name">Administrador</div><div class="profile-id">ID: QUID-ADMIN-001</div><div class="profile-badge">👑 Admin</div></div>
+            </div>
+            <div class="users-section"><h4><i class="fas fa-users"></i> Utilizadores Online</h4><div class="user-list" id="adminUserList"></div></div>
+            <button class="btn-home" onclick="goHome()"><i class="fas fa-home"></i> Home</button>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Terminar sessão</button>
+            <button class="btn-debate" onclick="document.getElementById('debateModal').classList.add('active')"><i class="fas fa-gavel"></i> Criar/Gerir debates</button>
+        </div>
+        <div class="main-content">
+            <div class="top-buttons">
+                <button class="top-btn" onclick="renderAdminUtilizadores()"><i class="fas fa-users-cog"></i> Gerir Utilizadores</button>
+                <button class="top-btn" onclick="renderAdminNovoRegisto()"><i class="fas fa-user-plus"></i> Novo Registo</button>
+                <button class="top-btn" onclick="renderAdminLogs()"><i class="fas fa-history"></i> Logs</button>
+                <button class="top-btn" onclick="renderAdminGerirConsultas()"><i class="fas fa-calendar-check"></i> Gerir Consultas</button>
+                <button class="top-btn" onclick="renderAdminVerStatus()"><i class="fas fa-eye"></i> Ver Status</button>
+                <button class="top-btn" onclick="renderAdminRelatorio()"><i class="fas fa-file-invoice-dollar"></i> Relatório Financeiro</button>
+                <button class="top-btn" onclick="renderAdminConfig()"><i class="fas fa-cog"></i> Configuração</button>
+            </div>
+            <div class="service-buttons">
+                <button class="service-btn" onclick="renderSemanarioAdmin()"><i class="fas fa-newspaper"></i><span>Semanário Judicial</span></button>
+                <button class="service-btn" onclick="renderMediatecaAdmin()"><i class="fas fa-landmark"></i><span>Livraria</span></button>
+                <button class="service-btn" onclick="renderGameAdmin()"><i class="fas fa-gamepad"></i><span>QUIDIURIS Game</span></button>
+            </div>
+            <div class="dynamic-area" id="adminDynamicArea"><div style="text-align:center; padding:40px;"><i class="fas fa-gavel" style="font-size:48px; color:var(--primary);"></i><p style="color:var(--gray-text); margin-top:16px;">Bem-vindo, Administrador. Selecione uma opção.</p></div></div>
+        </div>
+    </div>
+</div>
+
+<div id="module-consultor" class="module-container">
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar"><i class="fas fa-user-tie"></i></div>
+                <div class="profile-info"><div class="profile-name">Consultor</div><div class="profile-id">ID: QUID-CON-001</div><div class="profile-badge">⭐ Consultor</div></div>
+            </div>
+            <div class="users-section"><h4><i class="fas fa-users"></i> Utilizadores Online</h4><div class="user-list" id="consultorUserList"></div></div>
+            <button class="btn-home" onclick="goHome()"><i class="fas fa-home"></i> Home</button>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Terminar sessão</button>
+            <button class="btn-debate" onclick="document.getElementById('debateModal').classList.add('active')"><i class="fas fa-gavel"></i> Criar/Gerir debates</button>
+        </div>
+        <div class="main-content">
+            <div class="top-buttons">
+                <button class="top-btn" onclick="renderConsultorAgenda()"><i class="fas fa-calendar-alt"></i> Configurar Agenda</button>
+                <button class="top-btn" onclick="renderConsultorVisualizar()"><i class="fas fa-eye"></i> Visualizar status</button>
+                <button class="top-btn" onclick="renderConsultorNovaConsulta()"><i class="fas fa-plus-circle"></i> Nova Consulta</button>
+            </div>
+            <div class="service-buttons">
+                <button class="service-btn" onclick="renderSemanario('consultorDynamicArea')"><i class="fas fa-newspaper"></i><span>Semanário Judicial</span></button>
+                <button class="service-btn" onclick="renderMediateca('consultorDynamicArea')"><i class="fas fa-landmark"></i><span>Livraria</span></button>
+                <button class="service-btn" onclick="renderGame('consultorDynamicArea')"><i class="fas fa-gamepad"></i><span>QUIDIURIS Game</span></button>
+            </div>
+            <div class="dynamic-area" id="consultorDynamicArea"><div style="text-align:center; padding:40px;"><i class="fas fa-gavel" style="font-size:48px; color:var(--primary);"></i><p style="color:var(--gray-text); margin-top:16px;">Bem-vindo, Consultor. Selecione uma opção.</p></div></div>
+        </div>
+    </div>
+</div>
+
+<div id="module-utente" class="module-container">
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                <div class="profile-info"><div class="profile-name">Utente</div><div class="profile-id">ID: QUID-UT-001</div><div class="profile-badge">👤 Utente</div></div>
+            </div>
+            <div class="users-section"><h4><i class="fas fa-users"></i> Utilizadores Online</h4><div class="user-list" id="utenteUserList"></div></div>
+            <button class="btn-home" onclick="goHome()"><i class="fas fa-home"></i> Home</button>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Terminar sessão</button>
+            <button class="btn-debate" onclick="document.getElementById('debateModal').classList.add('active')"><i class="fas fa-gavel"></i> Criar/Gerir debates</button>
+        </div>
+        <div class="main-content">
+            <div class="top-buttons">
+                <button class="top-btn" onclick="renderUtenteMarcarConsulta()"><i class="fas fa-calendar-plus"></i> Marcar consulta</button>
+                <button class="top-btn" onclick="renderUtenteVerStatus()"><i class="fas fa-eye"></i> Ver status</button>
+                <button class="top-btn" onclick="renderUtenteSolicitarMentoria()"><i class="fas fa-chalkboard-user"></i> Solicitar Mentoria</button>
+            </div>
+            <div class="service-buttons">
+                <button class="service-btn" onclick="renderSemanario('utenteDynamicArea')"><i class="fas fa-newspaper"></i><span>Semanário Judicial</span></button>
+                <button class="service-btn" onclick="renderMediateca('utenteDynamicArea')"><i class="fas fa-landmark"></i><span>Livraria</span></button>
+                <button class="service-btn" onclick="renderGame('utenteDynamicArea')"><i class="fas fa-gamepad"></i><span>QUIDIURIS Game</span></button>
+            </div>
+            <div class="dynamic-area" id="utenteDynamicArea"><div style="text-align:center; padding:40px;"><i class="fas fa-gavel" style="font-size:48px; color:var(--primary);"></i><p style="color:var(--gray-text); margin-top:16px;">Bem-vindo, Utente. Selecione uma opção.</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAIS GLOBAIS -->
+<div id="debateModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-modal" onclick="closeModal('debateModal')">&times;</span>
+        <h3>Criar/Gerir debates</h3>
+        <input type="text" id="eventTitle" placeholder="Título">
+        <input type="text" id="eventTheme" placeholder="Tema">
+        <textarea id="eventDesc" rows="2" placeholder="Descrição"></textarea>
+        <input type="date" id="eventDate"><input type="time" id="eventTime">
+        <div class="modal-buttons">
+            <button class="btn-modal-secondary" onclick="closeModal('debateModal')">Cancelar</button>
+            <button class="btn-modal-primary" onclick="criarDebate()">Criar Debate</button>
+        </div>
+    </div>
+</div>
+
+<div id="atribuirConsultorModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-modal" onclick="closeModal('atribuirConsultorModal')">&times;</span>
+        <h3>Atribuir um consultor</h3>
+        <select id="selectConsultor"><option value="">Selecione...</option><option>Dr. Carlos</option><option>Dra. Ana</option></select>
+        <div class="modal-buttons">
+            <button class="btn-modal-secondary" onclick="closeModal('atribuirConsultorModal')">Cancelar</button>
+            <button class="btn-modal-primary" onclick="confirmarAtribuirConsultor()">Atribuir</button>
+        </div>
+    </div>
+</div>
+
+<div id="leituraModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-modal" onclick="closeModal('leituraModal')">&times;</span>
+        <div id="leituraConteudo"></div>
+        <button class="btn-modal-secondary" onclick="closeModal('leituraModal')">Fechar</button>
+    </div>
+</div>
+
+<div id="pagamentoModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-modal" onclick="closeModal('pagamentoModal')">&times;</span>
+        <h3>Download de Material</h3>
+        <input type="text" id="pagamentoNome" placeholder="Nome completo">
+        <input type="email" id="pagamentoEmail" placeholder="Email">
+        <div class="modal-buttons">
+            <button class="btn-modal-secondary" onclick="closeModal('pagamentoModal')">Cancelar</button>
+            <button class="btn-modal-primary" onclick="processarPagamento()">Pagar (Internet Banking)</button>
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICAÇÕES -->
+<div class="notification-bell" onclick="document.getElementById('notificationWindow').classList.toggle('active')">
+    <i class="fas fa-bell"></i><span class="notification-badge" id="notificationCount">0</span>
+</div>
+<div class="notification-window" id="notificationWindow">
+    <div class="notification-header">📢 Debates Ativos</div>
+    <div class="notification-list" id="notificationList"></div>
+</div>
+
+<script>
+// ===================================================================
+// DADOS
+// ===================================================================
+const newsData = [
+    { id: 1, title: "Novo Código Penal entra em vigor", excerpt: "Alterações significativas no regime das penas alternativas.", image: "https://images.pexels.com/photos/6077354/pexels-photo-6077354.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 2, title: "Tribunal Constitucional valida lei de protecção de dados", excerpt: "Decisão unânime dos juízes conselheiros.", image: "https://images.pexels.com/photos/7920487/pexels-photo-7920487.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 3, title: "PGR abre inquérito por corrupção", excerpt: "Investigação envolve altas figuras públicas.", image: "https://images.pexels.com/photos/6973886/pexels-photo-6973886.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 4, title: "Plataforma digital dos tribunais lançada", excerpt: "Processos passam a ser eletrónicos em Luanda.", image: "https://images.pexels.com/photos/7104418/pexels-photo-7104418.jpeg?auto=compress&cs=tinysrgb&w=600" }
+];
+
+const users = [
+    { id: 1, name: "Dra. Ana", status: "online", avatar: "AS" },
+    { id: 2, name: "Dr. Miguel", status: "online", avatar: "MF" },
+    { id: 3, name: "Dra. Carla", status: "offline", avatar: "CM" },
+    { id: 4, name: "Dr. Paulo", status: "online", avatar: "PJ" }
+];
+
+const charactersList = [
+    "Agente de ordem pública", "Agente Regulador de Trânsito", "Serviço de Investigação Criminal", 
+    "Serviço de Migração Estrangeiro", "Serviços Proteção e Bombeiros", "Serviço Prisional", 
+    "Fiscalização da Administração Municipal/Provincial", "Entidade Patronal Privado", "Entidade Patronal Público", 
+    "Funcionário público", "Funcionário Privado", "Cidadão comum", "Cônjuge", "Professor", "Estudante", 
+    "Encarregado de Educação", "Vendedor de Produtos/ Prestador de Serviço", "Cliente/ Consumidor", 
+    "Condutor", "Passageiro", "Profissional de Saúde", "Paciente"
+];
+
+const characterPode = {
+    "Agente de ordem pública": "Manter a ordem pública, efetuar detenções em flagrante, usar meios de coação proporcionais.",
+    "Agente Regulador de Trânsito": "Autuar infratores, reter documentos de condução, solicitar identificação.",
+    "Serviço de Investigação Criminal": "Realizar investigações, recolher provas, solicitar mandados de busca.",
+    "Serviço de Migração Estrangeiro": "Controlar fronteiras, fiscalizar documentos de estrangeiros.",
+    "Serviços Proteção e Bombeiros": "Atender emergências, salvar vidas, combater incêndios.",
+    "Serviço Prisional": "Garantir segurança nas prisões, fiscalizar reclusos.",
+    "Fiscalização da Administração Municipal/Provincial": "Fiscalizar obras, posturas municipais, aplicar multas.",
+    "Entidade Patronal Privado": "Gerir empresa, contratar funcionários, cumprir leis laborais.",
+    "Entidade Patronal Público": "Gerir órgãos públicos, assegurar serviços à população.",
+    "Funcionário público": "Executar políticas públicas, atender cidadãos.",
+    "Funcionário Privado": "Executar tarefas contratuais, cumprir horário.",
+    "Cidadão comum": "Exercer direitos constitucionais, circular livremente, votar.",
+    "Cônjuge": "Viver em união de facto ou casamento, partilhar bens conforme regime.",
+    "Professor": "Ministrar aulas, avaliar alunos, participar em conselhos.",
+    "Estudante": "Aprender, participar em atividades académicas, associar-se.",
+    "Encarregado de Educação": "Educar menores, representá-los legalmente.",
+    "Vendedor de Produtos/ Prestador de Serviço": "Vender produtos, prestar serviços com qualidade.",
+    "Cliente/ Consumidor": "Exigir produtos de qualidade, reclamar por vícios.",
+    "Condutor": "Conduzir veículos, respeitar normas de trânsito.",
+    "Passageiro": "Utilizar transporte público, exigir segurança.",
+    "Profissional de Saúde": "Atender pacientes, receitar tratamentos, respeitar ética médica.",
+    "Paciente": "Receber cuidados de saúde, consentir tratamentos."
+};
+const characterNaoPode = {
+    "Agente de ordem pública": "Usar força excessiva, extorquir, agir com parcialidade.",
+    "Agente Regulador de Trânsito": "Reter documentos sem justa causa, cobrar subornos.",
+    "Serviço de Investigação Criminal": "Violar domicílio sem mandado, torturar suspeitos.",
+    "Serviço de Migração Estrangeiro": "Impedir entrada sem justificativa, violar direitos humanos.",
+    "Serviços Proteção e Bombeiros": "Recusar atendimento, agir com negligência.",
+    "Serviço Prisional": "Praticar tortura, violar direitos dos reclusos.",
+    "Fiscalização da Administração Municipal/Provincial": "Exigir propina, fiscalizar sem critério.",
+    "Entidade Patronal Privado": "Despedir sem justa causa, violar direitos trabalhistas.",
+    "Entidade Patronal Público": "Usar cargo para benefício próprio, desviar verbas.",
+    "Funcionário público": "Acumular cargos ilegalmente, receber suborno.",
+    "Funcionário Privado": "Faltar sem justificação, violar segredos da empresa.",
+    "Cidadão comum": "Desacatar autoridade, portar armas ilegalmente, cometer crimes.",
+    "Cônjuge": "Praticar violência doméstica, abandonar o lar.",
+    "Professor": "Discriminar alunos, faltar ao respeito.",
+    "Estudante": "Desrespeitar regras, praticar bullying.",
+    "Encarregado de Educação": "Abandonar o menor, faltar aos deveres de educação.",
+    "Vendedor de Produtos/ Prestador de Serviço": "Vender produtos falsificados, enganar cliente.",
+    "Cliente/ Consumidor": "Usar de má fé, furtar em estabelecimentos.",
+    "Condutor": "Conduzir embriagado, ultrapassar limites de velocidade.",
+    "Passageiro": "Atrapalhar o motorista, danificar o veículo.",
+    "Profissional de Saúde": "Violar sigilo médico, praticar eutanásia ilegal.",
+    "Paciente": "Faltar a consultas sem aviso, agredir profissionais."
+};
+
+function getPode(char) { return characterPode[char] || "Exercer as funções previstas na lei e regulamentos internos."; }
+function getNaoPode(char) { return characterNaoPode[char] || "Praticar atos ilegais, exceder competências, violar direitos humanos."; }
+
+const livrosPorCategoria = {
+    "Códigos": [{ titulo: "Código Civil Angolano", autor: "Governo de Angola" }, { titulo: "Código Penal Angolano", autor: "Assembleia Nacional" }],
+    "Doutrina": [{ titulo: "Direito Constitucional Angolano", autor: "Prof. André Kianda" }],
+    "Prática Jurídica": [{ titulo: "Manual de Petições Iniciais", autor: "Dr. Mário Santos" }]
+};
+
+// ===================================================================
+// FUNÇÕES HOME
+// ===================================================================
+function renderNews() {
+    const container = document.getElementById('newsContainer');
+    if(!container) return;
+    container.innerHTML = newsData.map(n => `
+        <div class="news-card">
+            <img src="${n.image}" alt="${n.title}">
+            <div class="news-content">
+                <div class="news-title">${n.title}</div>
+                <div class="news-excerpt">${n.excerpt}</div>
+                <div class="read-more" onclick="openModal('login')">Ler + →</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+document.getElementById('homeMenuBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    goHome();
+});
+
+function scrollToSemanario() {
+    if(document.getElementById('servicePageContainer').style.display === 'block' || document.getElementById('guidePageContainer').style.display === 'block') goHome();
+    setTimeout(() => document.getElementById('semanarioSection').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+function toggleSubmenu(id) { const sub = document.getElementById(id); if(sub) sub.classList.toggle('active'); }
+
+function goHome() {
+    document.querySelectorAll('.module-container').forEach(el => el.classList.remove('active'));
+    document.getElementById('homePage').style.display = 'block';
+    document.getElementById('servicePageContainer').style.display = 'none';
+    document.getElementById('guidePageContainer').style.display = 'none';
+    closeModals();
+    document.getElementById('homeContent').style.display = 'block';
+    document.getElementById('mainFooter').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function logout() {
+    document.querySelectorAll('.module-container').forEach(el => el.classList.remove('active'));
+    document.getElementById('homePage').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function closeModals() { document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active')); }
+
+function openModal(type) {
+    closeModals();
+    const container = document.getElementById('modalContainer');
+    if(type === 'about') {
+        container.innerHTML = `<div class="modal-overlay active"><div class="modal-card"><span class="close-modal" onclick="closeModals()">&times;</span><h2>⚖️ Sobre a QUIDIURIS</h2><p>QUIDIURIS é uma plataforma jurídica angolana inovadora que democratiza o acesso à justiça.</p></div></div>`;
+    } else if(type === 'terms') {
+        container.innerHTML = `<div class="modal-overlay active"><div class="modal-card"><span class="close-modal" onclick="closeModals()">&times;</span><h2>📜 Termos e Condições</h2><p>1. Uso adequado<br>2. Privacidade conforme Lei 22/21<br>3. Conteúdo não substitui parecer jurídico</p></div></div>`;
+    } else if(type === 'contacts') {
+        container.innerHTML = `<div class="modal-overlay active"><div class="modal-card"><span class="close-modal" onclick="closeModals()">&times;</span><h2>📞 Contactos</h2><p>+244 927 868 684<br>+244 924 248 652<br>geral@quidiuris.ao</p></div></div>`;
+    } else if(type === 'login') {
+        container.innerHTML = `
+            <div class="modal-overlay active">
+                <div class="modal-card">
+                    <span class="close-modal" onclick="closeModals()">&times;</span>
+                    <h2>🔐 Acesso à Plataforma</h2>
+                    <input type="text" id="loginUser" placeholder="Nome de usuário">
+                    <input type="password" id="loginPass" placeholder="Senha">
+                    <div style="margin:12px 0;"><label><input type="checkbox" id="gravarSenha"> Gravar senha</label></div>
+                    <div class="modal-buttons">
+                        <button class="btn-modal-primary" onclick="efetuarLogin()">Entrar</button>
+                        <button class="btn-modal-secondary" onclick="openRegisterModal()">Regista-se</button>
+                    </div>
+                    <hr style="margin:20px 0; border-color:#333;">
+                    <button class="btn-modal-secondary" onclick="openCreateAccountModal()" style="width:100%">✨ Criar conta de usuário</button>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function efetuarLogin() {
+    const user = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    if(user === 'Admin' && pass === '123') {
+        closeModals();
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('module-admin').classList.add('active');
+        renderUserListAll();
+    } else if(user === 'Consultor' && pass === '123') {
+        closeModals();
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('module-consultor').classList.add('active');
+        renderUserListAll();
+    } else if(user === 'Utente' && pass === '123') {
+        closeModals();
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('module-utente').classList.add('active');
+        renderUserListAll();
+    } else {
+        alert('Credenciais inválidas! Utilize Admin/123, Consultor/123 ou Utente/123');
+    }
+}
+
+function openRegisterModal() {
+    closeModals();
+    const container = document.getElementById('modalContainer');
+    container.innerHTML = `
+        <div class="modal-overlay active">
+            <div class="modal-card">
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+                <h2>📝 Escolha o perfil</h2>
+                <div class="modal-buttons">
+                    <button class="btn-modal-primary" onclick="showRegisterForm('utente')">Utente</button>
+                    <button class="btn-modal-primary" onclick="showRegisterForm('consultor')">Consultor</button>
+                </div>
+                <div id="registerForm"></div>
+            </div>
+        </div>
+    `;
+}
+
+window.showRegisterForm = function(type) {
+    const formDiv = document.getElementById('registerForm');
+    if(type === 'utente') {
+        formDiv.innerHTML = `<input placeholder="Nome"><input placeholder="Sobrenome"><input type="date"><select><option>Masculino</option><option>Feminino</option></select><input placeholder="Nº BI"><input placeholder="Nacionalidade"><input placeholder="Telefone"><input type="email" placeholder="Email"><button class="btn-modal-primary" onclick="alert('Registo concluído! Faça login.');closeModals()">Registar</button>`;
+    } else {
+        formDiv.innerHTML = `<h3>Tipo de Consultor</h3><div class="modal-buttons"><button class="btn-modal-secondary" onclick="showConsultorForm('singular')">Singular</button><button class="btn-modal-secondary" onclick="showConsultorForm('institucional')">Institucional</button></div><div id="consultorSubForm"></div>`;
+    }
+};
+
+window.showConsultorForm = function(subtype) {
+    const subDiv = document.getElementById('consultorSubForm');
+    if(subtype === 'singular') {
+        subDiv.innerHTML = `<input placeholder="Nome"><input placeholder="Sobrenome"><input type="date"><select><option>Estudante</option><option>Jurista</option><option>Advogado</option></select><input placeholder="Nº Cédula"><input placeholder="Telefone"><input type="email"><button class="btn-modal-primary" onclick="alert('Registo concluído!');closeModals()">Registar</button>`;
+    } else {
+        subDiv.innerHTML = `<input placeholder="Instituição"><input placeholder="NIF"><input placeholder="Endereço"><input placeholder="Telefone"><input type="email"><button class="btn-modal-primary" onclick="alert('Registo concluído!');closeModals()">Registar</button>`;
+    }
+};
+
+function openCreateAccountModal() {
+    closeModals();
+    const container = document.getElementById('modalContainer');
+    container.innerHTML = `
+        <div class="modal-overlay active">
+            <div class="modal-card">
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+                <h2>🆕 Criar Conta</h2>
+                <input placeholder="ID de registo"><input placeholder="Nome de usuário"><input type="password" placeholder="Senha"><input type="password" placeholder="Repetir senha">
+                <button class="btn-modal-primary" onclick="alert('Conta criada! Faça login.');closeModals()">Okay</button>
+            </div>
+        </div>
+    `;
+}
+
+// ===================================================================
+// SERVIÇOS - MODAIS (Consultoria, Mentoria, Livraria)
+// ===================================================================
+function showServiceModal(service) {
+    closeModals();
+    const container = document.getElementById('modalContainer');
+    if(service === 'consultoria') {
+        container.innerHTML = `
+            <div class="modal-overlay active">
+                <div class="modal-card">
+                    <span class="close-modal" onclick="closeModals()">&times;</span>
+                    <h2>⚖️ Consultoria Jurídica</h2>
+                    <p style="margin-bottom: 16px;">Serviço especializado em orientação jurídica personalizada para cidadãos e empresas. Inclui análise de casos, elaboração de pareceres e acompanhamento processual.</p>
+                    <div class="modal-buttons">
+                        <button class="btn-modal-secondary" onclick="closeModals()">Fechar</button>
+                        <button class="btn-modal-primary" onclick="closeModals(); openModal('login')">Marcar</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    } else if(service === 'mentoria') {
+        container.innerHTML = `
+            <div class="modal-overlay active">
+                <div class="modal-card">
+                    <span class="close-modal" onclick="closeModals()">&times;</span>
+                    <h2>🧑‍🏫 Mentoria Jurídica</h2>
+                    <p style="margin-bottom: 16px;">Acompanhamento personalizado para profissionais do direito. Inclui orientação de carreira, prática forense, preparação para concursos e desenvolvimento de competências.</p>
+                    <div class="modal-buttons">
+                        <button class="btn-modal-secondary" onclick="closeModals()">Fechar</button>
+                        <button class="btn-modal-primary" onclick="closeModals(); openModal('login')">Marcar</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    } else if(service === 'livraria') {
+        let livrosHtml = `<div class="book-list">`;
+        for(const [cat, items] of Object.entries(livrosPorCategoria)) {
+            items.forEach(item => {
+                livrosHtml += `
+                    <div class="book-item">
+                        <div class="book-title"><strong>${item.titulo}</strong><br><small>${item.autor}</small></div>
+                        <div>
+                            <button class="btn-small-outline" onclick="closeModals(); openModal('login')">Ler</button>
+                            <button class="btn-small" onclick="closeModals(); abrirPagamento()">Baixar</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        livrosHtml += `</div>`;
+        container.innerHTML = `
+            <div class="modal-overlay active">
+                <div class="modal-card">
+                    <span class="close-modal" onclick="closeModals()">&times;</span>
+                    <h2>📚 Livraria Jurídica</h2>
+                    ${livrosHtml}
+                    <button class="btn-modal-secondary" onclick="closeModals()" style="margin-top:15px;">Fechar</button>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function abrirPagamento() {
+    document.getElementById('pagamentoModal').classList.add('active');
+}
+
+// ===================================================================
+// GUIA JURÍDICO
+// ===================================================================
+function showGuidePage() {
+    document.getElementById('homeContent').style.display = 'none';
+    document.getElementById('mainFooter').style.display = 'none';
+    document.getElementById('servicePageContainer').style.display = 'none';
+    const guideContainer = document.getElementById('guidePageContainer');
+    guideContainer.style.display = 'block';
+    let html = `<div class="guide-page"><button class="back-home-btn" onclick="goHome()">← Voltar ao início</button><h1>⚖️ Guia Jurídico</h1><div class="guide-characters">`;
+    charactersList.forEach(char => {
+        const escapedChar = char.replace(/'/g, "\\'");
+        html += `<div class="guide-character-btn" onclick="openCharacterModal('${escapedChar}')">${char}</div>`;
+    });
+    html += `</div></div>`;
+    guideContainer.innerHTML = html;
+}
+
+function openCharacterModal(character) {
+    const pode = getPode(character);
+    const naoPode = getNaoPode(character);
+    const container = document.getElementById('modalContainer');
+    container.innerHTML = `
+        <div class="modal-overlay active">
+            <div class="modal-card">
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+                <h2>${character}</h2>
+                <div class="modal-buttons" style="flex-direction:column; gap:12px;">
+                    <button class="btn-modal-primary" onclick="alert('✅ ${pode.replace(/'/g, "\\'")}'); closeModals();">✅ O que pode fazer?</button>
+                    <button class="btn-modal-secondary" onclick="alert('❌ ${naoPode.replace(/'/g, "\\'")}'); closeModals();">❌ O que NÃO pode fazer?</button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+document.getElementById('openGuideBtn').addEventListener('click', showGuidePage);
+
+// ===================================================================
+// MODULE - FUNÇÕES COMPARTILHADAS
+// ===================================================================
+function renderUserList(containerId) {
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    container.innerHTML = users.map(u => `
+        <div class="user-item">
+            <div class="user-avatar">${u.avatar}</div>
+            <div class="user-name">${u.name}</div>
+            <div class="user-status"><span class="status-dot ${u.status === 'online' ? 'dot-online' : 'dot-offline'}"></span></div>
+        </div>
+    `).join('');
+}
+
+function renderUserListAll() {
+    renderUserList('adminUserList');
+    renderUserList('consultorUserList');
+    renderUserList('utenteUserList');
+}
+
+// ===================================================================
+// ADMIN - SERVIÇOS COM BOTÃO ACTUALIZAR
+// ===================================================================
+function renderSemanarioAdmin() {
+    const container = document.getElementById('adminDynamicArea');
+    if(!container) return;
+    container.innerHTML = `
+        <div class="jornal-container" style="background:#fff; border-radius:16px; overflow:hidden; color:#1a1a1a; padding:16px;">
+            <h3 style="color:var(--primary);">📰 Semanário Judicial</h3>
+            <p>Últimas notícias do sistema judicial angolano.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:16px;">
+                <div style="background:#f5f5f5; border-radius:12px; padding:12px;">
+                    <h4>STJ decide sobre ICMS</h4>
+                    <p style="font-size:0.8rem; color:#666;">Decisão impacta empresas.</p>
+                </div>
+                <div style="background:#f5f5f5; border-radius:12px; padding:12px;">
+                    <h4>Novo código em votação</h4>
+                    <p style="font-size:0.8rem; color:#666;">Debate sobre reformas.</p>
+                </div>
+            </div>
+        </div>
+        <button class="btn-actualizar" onclick="alert('Semanário Judicial actualizado com sucesso!')">
+            <i class="fas fa-sync-alt"></i> Actualizar
+        </button>
+    `;
+}
+
+function renderMediatecaAdmin() {
+    const container = document.getElementById('adminDynamicArea');
+    if(!container) return;
+    let html = `<div class="mediateca-container"><h3 style="color:var(--primary);">📚 Livraria Jurídica</h3>`;
+    for(const [cat, items] of Object.entries(livrosPorCategoria)) {
+        html += `<div class="categoria-item"><div class="categoria-nome">📁 ${cat}</div>`;
+        items.forEach((item, idx) => {
+            html += `
+                <div class="documento-card" style="background:#1a1a1a; border-radius:12px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div class="documento-info" style="display:flex; align-items:center; gap:10px; flex:1;">
+                        <i class="fas fa-file-alt" style="color:var(--primary); font-size:1.2rem;"></i>
+                        <div><div class="documento-titulo">${item.titulo}</div><div class="documento-tipo" style="font-size:0.65rem; color:var(--gray-text);">${item.autor}</div></div>
+                    </div>
+                    <div>
+                        <button class="btn-ler" onclick="abrirLeitura('${item.titulo}')" style="background:transparent; color:var(--primary); border:1px solid var(--primary); padding:6px 16px; border-radius:20px; cursor:pointer; font-weight:600; margin:0 4px;">📖 Ler</button>
+                        <button class="btn-baixar" onclick="abrirPagamento()" style="background:var(--primary); color:#000; border:none; padding:6px 16px; border-radius:20px; cursor:pointer; font-weight:600; margin:0 4px;">💾 Baixar</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+    }
+    html += `</div>`;
+    html += `<button class="btn-actualizar" onclick="alert('Livraria actualizada com sucesso!')">
+                <i class="fas fa-sync-alt"></i> Actualizar
+            </button>`;
+    container.innerHTML = html;
+}
+
+// ===================================================================
+// GAME - FUNÇÃO GENÉRICA QUE FUNCIONA EM TODOS OS MÓDULOS
+// ===================================================================
+const perguntasDB = {
+    Penal: {
+        Juiz: [
+            { texto: "Réu é acusado de homicídio culposo no trânsito. MP pede 8 anos. Defesa alega ausência de dolo. Qual decisão?", alternativas: ["Art. 121 - Homicídio simples", "Art. 302 - Homicídio no trânsito", "Art. 129 - Lesão corporal", "Art. 123 - Infanticídio"], correta: 1, justificativa: "Art. 302 do CTB: homicídio culposo na direção de veículo automotor." },
+            { texto: "Acusado de furto qualificado. Pena base é 4 anos. Qual causa de aumento?", alternativas: ["Art. 155 §4º - Furto qualificado", "Art. 157 - Roubo", "Art. 158 - Extorsão", "Art. 171 - Estelionato"], correta: 0, justificativa: "Furto qualificado tem pena de 4 a 8 anos." }
+        ],
+        Advogado: [
+            { texto: "Cliente acusado de tráfico de drogas com pouca quantidade. Qual estratégia defensiva?", alternativas: ["Negar posse", "Alegar uso próprio (Art. 28)", "Alegar coação", "Alegar erro de tipo"], correta: 1, justificativa: "Art. 28 prevê pena reduzida para usuário." }
+        ],
+        MP: [
+            { texto: "Réu com condenação anterior por crime violento. Qual tese de aumento de pena?", alternativas: ["Art. 61 - Agravantes", "Art. 59 - Fixação da pena", "Art. 65 - Atenuantes", "Art. 44 - Substituição"], correta: 0, justificativa: "Reincidência é agravante genérica (art. 61)." }
+        ]
+    },
+    Civil: {
+        Juiz: [
+            { texto: "Ação de indenização por danos morais. Valor pedido: R$50.000. Qual critério?", alternativas: ["Art. 186 CC - Ato ilícito", "Art. 927 CC - Dever de indenizar", "Art. 944 CC - Extensão do dano", "Art. 402 CC - Perdas e danos"], correta: 2, justificativa: "Art. 944: indenização mede-se pela extensão do dano." }
+        ],
+        Advogado: [
+            { texto: "Contrato de compra e venda descumprido. Qual ação judicial?", alternativas: ["Ação de cobrança", "Ação de obrigação de fazer", "Ação de rescisão contratual", "Ação de usucapião"], correta: 2, justificativa: "Rescisão contratual por inadimplemento (art. 475 CC)." }
+        ]
+    },
+    Familia: {
+        Juiz: [
+            { texto: "Casal divorciado pede guarda compartilhada do filho. Qual decisão?", alternativas: ["Guarda unilateral", "Guarda compartilhada (Art. 1.584 CC)", "Guarda alternada", "Guarda por terceiros"], correta: 1, justificativa: "Art. 1.584: guarda compartilhada é preferível." }
+        ]
+    },
+    Militar: {
+        Juiz: [
+            { texto: "Militar desertou do serviço por 15 dias. Qual crime?", alternativas: ["Deserção (Art. 187 CPM)", "Insurreição", "Motim", "Abandono de posto"], correta: 0, justificativa: "Art. 187: deserção é o abandono do serviço por mais de 8 dias." }
+        ]
+    },
+    Administrativo: {
+        Juiz: [
+            { texto: "Servidor público acumula cargos ilegalmente. Qual pena administrativa?", alternativas: ["Demissão (Art. 132 Lei 8.112)", "Suspensão", "Advertência", "Multa"], correta: 0, justificativa: "Acumulação ilegal de cargos gera demissão." }
+        ]
+    }
+};
+
+let gameStateGlobal = { tribunal: null, personagem: null, nivel: 1, pontos: 0, erros: 0, perguntaAtual: 0, timer: null, tempoRestante: 30 };
+
+function renderGame(containerId, isAdmin = false) {
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    
+    gameStateGlobal = { tribunal: null, personagem: null, nivel: 1, pontos: 0, erros: 0, perguntaAtual: 0, timer: null, tempoRestante: 30 };
+    const tribunais = ["Penal", "Civil", "Família", "Militar", "Administrativo"];
+    const prefix = containerId.replace('DynamicArea', '');
+    
+    let html = `<div class="game-container"><div class="game-header"><h2><i class="fas fa-gavel"></i> QUIDIURIS GAME</h2><p>Treinamento Jurídico Interativo</p></div><div class="selection-screen"><h3>1. Escolha o Tribunal</h3><div class="tribunal-grid" id="tribunalGrid_${prefix}">`;
+    tribunais.forEach(t => { html += `<button class="game-option-btn" data-tribunal="${t}">⚖️ ${t}</button>`; });
+    html += `</div><h3>2. Escolha o Personagem</h3><div class="personagem-grid" id="personagemGrid_${prefix}"></div></div><button class="next-btn" id="startGameBtn_${prefix}" disabled style="width:100%">▶ Iniciar Jogo</button>`;
+    
+    if(isAdmin) {
+        html += `<button class="btn-actualizar" onclick="alert('QUIDIURIS Game actualizado com sucesso!')" style="margin-top:20px;">
+                    <i class="fas fa-sync-alt"></i> Actualizar
+                </button>`;
+    }
+    html += `</div>`;
+    container.innerHTML = html;
+
+    // Eventos para seleção de tribunal
+    document.querySelectorAll(`#tribunalGrid_${prefix} [data-tribunal]`).forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll(`#tribunalGrid_${prefix} [data-tribunal]`).forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            gameStateGlobal.tribunal = btn.getAttribute("data-tribunal");
+            const personagensPermitidos = ["Juiz", "Advogado", "Ministério Público"];
+            let personagemHtml = "";
+            personagensPermitidos.forEach(p => { personagemHtml += `<button class="game-option-btn" data-personagem="${p}">👨‍⚖️ ${p}</button>`; });
+            document.getElementById(`personagemGrid_${prefix}`).innerHTML = personagemHtml;
+            document.querySelectorAll(`#personagemGrid_${prefix} [data-personagem]`).forEach(pbtn => {
+                pbtn.onclick = () => {
+                    document.querySelectorAll(`#personagemGrid_${prefix} [data-personagem]`).forEach(b => b.classList.remove("selected"));
+                    pbtn.classList.add("selected");
+                    gameStateGlobal.personagem = pbtn.getAttribute("data-personagem");
+                    document.getElementById(`startGameBtn_${prefix}`).disabled = false;
+                };
+            });
+        };
+    });
+    
+    document.getElementById(`startGameBtn_${prefix}`).onclick = () => iniciarQuiz(prefix);
+}
+
+function iniciarQuiz(prefix) {
+    if(!gameStateGlobal.tribunal || !gameStateGlobal.personagem) { 
+        alert("Selecione tribunal e personagem!"); 
+        return; 
+    }
+    gameStateGlobal.nivel = 1; 
+    gameStateGlobal.pontos = 0; 
+    gameStateGlobal.erros = 0; 
+    gameStateGlobal.perguntaAtual = 0;
+    carregarPergunta(prefix);
+}
+
+function carregarPergunta(prefix) {
+    const container = document.getElementById(`${prefix}DynamicArea`);
+    if(!container) return;
+    
+    const perguntas = perguntasDB[gameStateGlobal.tribunal]?.[gameStateGlobal.personagem === "Ministério Público" ? "MP" : gameStateGlobal.personagem];
+    if(!perguntas || gameStateGlobal.perguntaAtual >= perguntas.length) { 
+        finalizarJogo(prefix); 
+        return; 
+    }
+    
+    const pergunta = perguntas[gameStateGlobal.perguntaAtual];
+    let html = `<div class="game-container"><div class="quiz-header"><span class="quiz-level">📊 Nível ${gameStateGlobal.nivel}</span><span class="quiz-score">🏆 Pontos: ${gameStateGlobal.pontos}</span><span class="timer">⏱️ <span id="timerDisplay_${prefix}">30</span>s</span></div><div class="quiz-case"><strong>CASO:</strong> ${pergunta.texto}</div><div class="quiz-question"><strong>❓ Pergunta:</strong> Qual base legal se aplica?</div><div class="alternativas" id="alternativas_${prefix}"></div><div id="feedbackArea_${prefix}"></div></div>`;
+    container.innerHTML = html;
+    
+    const altDiv = document.getElementById(`alternativas_${prefix}`);
+    pergunta.alternativas.forEach((alt, idx) => {
+        const div = document.createElement("div");
+        div.className = "alternativa";
+        div.innerHTML = `<input type="radio" name="alternativa_${prefix}" value="${idx}" id="alt_${prefix}_${idx}"><label for="alt_${prefix}_${idx}">${String.fromCharCode(65+idx)}. ${alt}</label>`;
+        altDiv.appendChild(div);
+    });
+    
+    const btn = document.createElement("button");
+    btn.className = "next-btn";
+    btn.innerHTML = "Responder";
+    btn.onclick = () => {
+        const selected = document.querySelector(`input[name="alternativa_${prefix}"]:checked`);
+        if(!selected) { 
+            alert("Selecione uma alternativa!"); 
+            return; 
+        }
+        const resposta = parseInt(selected.value);
+        responderPergunta(resposta, pergunta.correta, pergunta.justificativa, prefix);
+    };
+    altDiv.appendChild(btn);
+    iniciarTimer(prefix);
+}
+
+function iniciarTimer(prefix) {
+    if(gameStateGlobal.timer) clearInterval(gameStateGlobal.timer);
+    gameStateGlobal.tempoRestante = 30;
+    const timerDisplay = document.getElementById(`timerDisplay_${prefix}`);
+    gameStateGlobal.timer = setInterval(() => {
+        gameStateGlobal.tempoRestante--;
+        if(timerDisplay) timerDisplay.innerText = gameStateGlobal.tempoRestante;
+        if(gameStateGlobal.tempoRestante <= 0) {
+            clearInterval(gameStateGlobal.timer);
+            responderPergunta(-1, null, "Tempo esgotado!", prefix);
+        }
+    }, 1000);
+}
+
+function responderPergunta(resposta, correta, justificativa, prefix) {
+    if(gameStateGlobal.timer) clearInterval(gameStateGlobal.timer);
+    const feedback = document.getElementById(`feedbackArea_${prefix}`);
+    
+    if(resposta === correta) {
+        gameStateGlobal.pontos += 25;
+        gameStateGlobal.perguntaAtual++;
+        feedback.innerHTML = `<div class="feedback-area feedback-correct"><i class="fas fa-check-circle"></i> CORRETO! +25 pontos<br>📖 Justificativa: ${justificativa}</div><button class="next-btn" id="proximaBtn_${prefix}">▶ Próxima Pergunta</button>`;
+        document.getElementById(`proximaBtn_${prefix}`)?.addEventListener("click", () => carregarPergunta(prefix));
+    } else {
+        gameStateGlobal.erros++;
+        const letraCorreta = String.fromCharCode(65 + correta);
+        feedback.innerHTML = `<div class="feedback-area feedback-wrong"><i class="fas fa-times-circle"></i> INCORRETO!<br>Resposta correta: ${letraCorreta}<br>📖 Justificativa: ${justificativa}</div><button class="next-btn" id="tentarBtn_${prefix}">🔄 Tentar Novamente</button>`;
+        if(gameStateGlobal.erros >= 4) {
+            feedback.innerHTML += `<div class="feedback-area"><i class="fas fa-exclamation-triangle"></i> 4 erros! Reiniciando nível...</div>`;
+            gameStateGlobal.erros = 0; 
+            gameStateGlobal.perguntaAtual = 0;
+        }
+        document.getElementById(`tentarBtn_${prefix}`)?.addEventListener("click", () => carregarPergunta(prefix));
+    }
+}
+
+function finalizarJogo(prefix) {
+    const container = document.getElementById(`${prefix}DynamicArea`);
+    if(!container) return;
+    let mensagem = gameStateGlobal.pontos >= 100 ? "🏆 PARABÉNS! Você dominou todas as questões jurídicas!" : "📚 Continue treinando!";
+    container.innerHTML = `<div class="game-container" style="text-align:center;padding:40px;"><i class="fas fa-trophy" style="font-size:64px;color:var(--primary);"></i><h2>Fim do Jogo!</h2><p>Pontuação final: ${gameStateGlobal.pontos} pontos</p><p>${mensagem}</p><button class="restart-btn" id="restartGameBtn_${prefix}">🎮 Jogar Novamente</button></div>`;
+    document.getElementById(`restartGameBtn_${prefix}`)?.addEventListener("click", () => renderGame(`${prefix}DynamicArea`));
+}
+
+// Funções específicas para cada módulo
+function renderGameAdmin() {
+    renderGame('adminDynamicArea', true);
+}
+
+function renderGameConsultor() {
+    renderGame('consultorDynamicArea', false);
+}
+
+function renderGameUtente() {
+    renderGame('utenteDynamicArea', false);
+}
+
+// ===================================================================
+// ADMIN - FUNÇÕES DE GESTÃO
+// ===================================================================
+let utilizadores = [
+    { id: 1, nome: "Admin", email: "admin@quidiuris.ao", tipo: "Admin", status: "Ativo" },
+    { id: 2, nome: "Dr. Carlos", email: "carlos@quidiuris.ao", tipo: "Consultor", status: "Ativo" },
+    { id: 3, nome: "Dra. Ana", email: "ana@quidiuris.ao", tipo: "Consultor", status: "Ativo" },
+    { id: 4, nome: "João Silva", email: "joao@quidiuris.ao", tipo: "Utente", status: "Ativo" }
+];
+
+let novosRegistos = [
+    { id: 1, nome: "Pedro Costa", email: "pedro@email.com", tipo: "Utente", status: "Pendente" }
+];
+
+let logs = [
+    { data: "2026-06-15 09:30", usuario: "Admin", acao: "Login" },
+    { data: "2026-06-15 10:00", usuario: "João Silva", acao: "Registou-se" }
+];
+
+let consultasMentoria = [
+    { id: 1, nome: "Ana Santos", especialidade: "Família", data: "2026-06-20", hora: "10:00", status: "Pendente" }
+];
+
+let consultasStatus = [
+    { id: 1, nome: "Ana Santos", consultor: "Dr. Carlos", data: "2026-06-20", hora: "10:00", status: "Solicitação Pendente" },
+    { id: 2, nome: "João Silva", consultor: "Dra. Ana", data: "2026-06-18", hora: "09:00", status: "Solicitação Marcada" }
+];
+
+let debates = [];
+
+function renderAdminUtilizadores() {
+    const container = document.getElementById('adminDynamicArea');
+    let html = `<h3 style="color:var(--primary);">👥 Gestão de Utilizadores</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead><tbody>`;
+    utilizadores.forEach(u => {
+        html += `<tr><td>${u.nome}</td><td>${u.email}</td><td>${u.tipo}</td><td>${u.status}</td><td><button class="action-btn btn-edit" onclick="alert('Editar ${u.nome}')">Editar</button><button class="action-btn btn-disable" onclick="alert('Desativar ${u.nome}')">Desativar</button><button class="action-btn btn-remove" onclick="if(confirm('Remover?')){alert('Removido')}">Remover</button></td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function renderAdminNovoRegisto() {
+    const container = document.getElementById('adminDynamicArea');
+    let html = `<h3 style="color:var(--primary);">📝 Novos Registos</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Ações</th></tr></thead><tbody>`;
+    novosRegistos.forEach(r => {
+        html += `<tr><td>${r.nome}</td><td>${r.email}</td><td>${r.tipo}</td><td><button class="action-btn btn-validate" onclick="alert('Validado!')">Validar</button><button class="action-btn btn-invalidate" onclick="alert('Invalidado!')">Invalidar</button></td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function renderAdminLogs() {
+    const container = document.getElementById('adminDynamicArea');
+    let html = `<h3 style="color:var(--primary);">📋 Logs de Acesso</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Data</th><th>Utilizador</th><th>Ação</th></tr></thead><tbody>`;
+    logs.forEach(l => {
+        html += `<tr><td>${l.data}</td><td>${l.usuario}</td><td>${l.acao}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function renderAdminGerirConsultas() {
+    const container = document.getElementById('adminDynamicArea');
+    let html = `<h3 style="color:var(--primary);">📅 Gerir Consultas</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Nome</th><th>Especialidade</th><th>Data</th><th>Ações</th></tr></thead><tbody>`;
+    consultasMentoria.forEach(c => {
+        html += `<tr><td>${c.nome}</td><td>${c.especialidade}</td><td>${c.data}</td><td><button class="action-btn btn-validate" onclick="document.getElementById('atribuirConsultorModal').classList.add('active')">Aprovar</button><button class="action-btn btn-invalidate" onclick="alert('Não aprovado!')">Não aprovar</button></td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function confirmarAtribuirConsultor() {
+    const consultor = document.getElementById('selectConsultor').value;
+    if(consultor) {
+        alert(`Consulta atribuída a ${consultor}`);
+        closeModal('atribuirConsultorModal');
+    } else { alert('Selecione um consultor!'); }
+}
+
+function renderAdminVerStatus() {
+    const container = document.getElementById('adminDynamicArea');
+    let html = `<h3 style="color:var(--primary);">📊 Status das Consultas</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Nome</th><th>Consultor</th><th>Status</th></tr></thead><tbody>`;
+    consultasStatus.forEach(c => {
+        let cls = '';
+        if(c.status === 'Solicitação Marcada') cls = 'status-marcada';
+        else if(c.status === 'Solicitação Pendente') cls = 'status-pendente';
+        else if(c.status === 'Solicitação Remarcada') cls = 'status-remarcada';
+        else if(c.status === 'Solicitação Rejeitada') cls = 'status-rejeitada';
+        html += `<tr><td>${c.nome}</td><td>${c.consultor}</td><td class="${cls}">${c.status}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function renderAdminRelatorio() {
+    const container = document.getElementById('adminDynamicArea');
+    container.innerHTML = `
+        <h3 style="color:var(--primary);">💰 Relatório Financeiro Mensal</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-top:20px;">
+            <div style="background:#1a1a1a; border-radius:16px; padding:20px; text-align:center; border:1px solid var(--gray-border);">
+                <h4 style="color:var(--primary);">Consultoria</h4>
+                <p style="font-size:2rem; font-weight:700;">12</p>
+                <p style="color:var(--gray-text);">Consultas</p>
+                <p style="color:var(--success); font-weight:600;">+240.000 Kz</p>
+            </div>
+            <div style="background:#1a1a1a; border-radius:16px; padding:20px; text-align:center; border:1px solid var(--gray-border);">
+                <h4 style="color:var(--primary);">Mentoria</h4>
+                <p style="font-size:2rem; font-weight:700;">8</p>
+                <p style="color:var(--gray-text);">Sessões</p>
+                <p style="color:var(--success); font-weight:600;">+160.000 Kz</p>
+            </div>
+            <div style="background:#1a1a1a; border-radius:16px; padding:20px; text-align:center; border:1px solid var(--gray-border);">
+                <h4 style="color:var(--primary);">Manuais</h4>
+                <p style="font-size:2rem; font-weight:700;">24</p>
+                <p style="color:var(--gray-text);">Downloads</p>
+                <p style="color:var(--success); font-weight:600;">+120.000 Kz</p>
+            </div>
+        </div>
+        <div style="margin-top:20px; background:#1a1a1a; border-radius:16px; padding:20px; border:1px solid var(--gray-border);">
+            <h4 style="color:var(--primary);">Total</h4>
+            <p style="font-size:2rem; font-weight:700; color:var(--success);">520.000 Kz</p>
+        </div>
+    `;
+}
+
+function renderAdminConfig() {
+    const container = document.getElementById('adminDynamicArea');
+    container.innerHTML = `
+        <h3 style="color:var(--primary);">⚙️ Configuração</h3>
+        <div style="background:#1a1a1a; border-radius:16px; padding:20px; border:1px solid var(--gray-border); margin-bottom:20px;">
+            <h4 style="color:var(--primary);">Perfil</h4>
+            <p><strong>Administrador:</strong> Admin (admin@quidiuris.ao)</p>
+        </div>
+        <div style="background:#1a1a1a; border-radius:16px; padding:20px; border:1px solid var(--gray-border);">
+            <h4 style="color:var(--primary);">Parametrização</h4>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;">
+                <div><label style="color:var(--gray-text);">Preço Consultoria:</label><input type="text" value="20.000 Kz" style="background:#000; border:1px solid var(--gray-border); border-radius:8px; padding:8px; color:#fff; width:100%;"></div>
+                <div><label style="color:var(--gray-text);">Preço Mentoria:</label><input type="text" value="20.000 Kz" style="background:#000; border:1px solid var(--gray-border); border-radius:8px; padding:8px; color:#fff; width:100%;"></div>
+            </div>
+            <button class="btn-modal-primary" style="margin-top:16px; width:100%;" onclick="alert('Configurações salvas!')">Salvar</button>
+        </div>
+    `;
+}
+
+// ===================================================================
+// CONSULTOR - FUNÇÕES DE GESTÃO
+// ===================================================================
+function renderSemanario(containerId) {
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    container.innerHTML = `
+        <div class="jornal-container" style="background:#fff; border-radius:16px; overflow:hidden; color:#1a1a1a; padding:16px;">
+            <h3 style="color:var(--primary);">📰 Semanário Judicial</h3>
+            <p>Últimas notícias do sistema judicial angolano.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:16px;">
+                <div style="background:#f5f5f5; border-radius:12px; padding:12px;">
+                    <h4>STJ decide sobre ICMS</h4>
+                    <p style="font-size:0.8rem; color:#666;">Decisão impacta empresas.</p>
+                </div>
+                <div style="background:#f5f5f5; border-radius:12px; padding:12px;">
+                    <h4>Novo código em votação</h4>
+                    <p style="font-size:0.8rem; color:#666;">Debate sobre reformas.</p>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderMediateca(containerId) {
+    const container = document.getElementById(containerId);
+    if(!container) return;
+    let html = `<div class="mediateca-container"><h3 style="color:var(--primary);">📚 Livraria Jurídica</h3>`;
+    for(const [cat, items] of Object.entries(livrosPorCategoria)) {
+        html += `<div class="categoria-item"><div class="categoria-nome">📁 ${cat}</div>`;
+        items.forEach((item, idx) => {
+            html += `
+                <div class="documento-card" style="background:#1a1a1a; border-radius:12px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div class="documento-info" style="display:flex; align-items:center; gap:10px; flex:1;">
+                        <i class="fas fa-file-alt" style="color:var(--primary); font-size:1.2rem;"></i>
+                        <div><div class="documento-titulo">${item.titulo}</div><div class="documento-tipo" style="font-size:0.65rem; color:var(--gray-text);">${item.autor}</div></div>
+                    </div>
+                    <div>
+                        <button class="btn-ler" onclick="abrirLeitura('${item.titulo}')" style="background:transparent; color:var(--primary); border:1px solid var(--primary); padding:6px 16px; border-radius:20px; cursor:pointer; font-weight:600; margin:0 4px;">📖 Ler</button>
+                        <button class="btn-baixar" onclick="abrirPagamento()" style="background:var(--primary); color:#000; border:none; padding:6px 16px; border-radius:20px; cursor:pointer; font-weight:600; margin:0 4px;">💾 Baixar</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+    }
+    html += `</div>`;
+    container.innerHTML = html;
+}
+
+function abrirLeitura(titulo) {
+    const container = document.getElementById('leituraConteudo');
+    container.innerHTML = `
+        <div class="reading-content" style="background:#fff; color:#000; padding:20px; border-radius:12px; line-height:1.6;">
+            <h4 style="color:var(--primary);">📖 ${titulo}</h4>
+            <p>Conteúdo disponível para leitura online. Este material foi produzido pela equipa QUIDIURIS em parceria com especialistas jurídicos angolanos.</p>
+            <p style="margin-top:12px;"><strong>Resumo:</strong> Obra de referência no domínio jurídico angolano, aborda os principais institutos e normas aplicáveis.</p>
+        </div>
+    `;
+    document.getElementById('leituraModal').classList.add('active');
+}
+
+function abrirPagamento() {
+    document.getElementById('pagamentoModal').classList.add('active');
+}
+
+function processarPagamento() {
+    const nome = document.getElementById('pagamentoNome').value;
+    const email = document.getElementById('pagamentoEmail').value;
+    if(nome && email) {
+        alert("Redirecionando para o ambiente seguro de Internet Banking...\nApós confirmação, o download iniciará.");
+        closeModal('pagamentoModal');
+        document.getElementById('pagamentoNome').value = '';
+        document.getElementById('pagamentoEmail').value = '';
+    } else {
+        alert('Preencha nome e email para continuar.');
+    }
+}
+
+function renderConsultorAgenda() {
+    const container = document.getElementById('consultorDynamicArea');
+    container.innerHTML = `
+        <h3 style="color:var(--primary);">📅 Configurar Agenda</h3>
+        <p style="margin-bottom:16px;">Calendário interativo para gestão de consultas e mentoria.</p>
+        <div style="background:#1a1a1a; border-radius:16px; padding:16px; border:1px solid var(--gray-border);">
+            <div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
+                <input type="number" value="2026" style="width:80px; padding:8px; background:#000; border:1px solid var(--gray-border); border-radius:8px; color:#fff;">
+                <select style="padding:8px; background:#000; border:1px solid var(--gray-border); border-radius:8px; color:#fff;">
+                    <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+                    <option>Abril</option><option>Maio</option><option>Junho</option>
+                    <option>Julho</option><option>Agosto</option><option>Setembro</option>
+                    <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+                </select>
+                <button class="btn-modal-primary" onclick="alert('Calendário atualizado!')">OK</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px;">
+                ${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d => `<div style="background:#1a1a1a; border-radius:8px; padding:8px; text-align:center; color:var(--gray-text);">${d}</div>`).join('')}
+                ${Array.from({length:30}, (_,i) => i+1).map(d => `<div class="calendar-day" style="background:#1a1a1a; border-radius:8px; padding:8px; text-align:center; cursor:pointer; transition:0.2s;" onclick="alert('Data ${d} selecionada')">${d}</div>`).join('')}
+            </div>
+        </div>
+        <p style="margin-top:12px; color:var(--gray-text);">Clique num dia para selecionar e configurar horários.</p>
+    `;
+}
+
+function renderConsultorVisualizar() {
+    const container = document.getElementById('consultorDynamicArea');
+    let html = `<h3 style="color:var(--primary);">📊 Status das Consultas</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Nome</th><th>Especialidade</th><th>Status</th></tr></thead><tbody>`;
+    consultasStatus.forEach(c => {
+        let cls = '';
+        if(c.status === 'Solicitação Marcada') cls = 'status-marcada';
+        else if(c.status === 'Solicitação Pendente') cls = 'status-pendente';
+        else if(c.status === 'Solicitação Remarcada') cls = 'status-remarcada';
+        else if(c.status === 'Solicitação Rejeitada') cls = 'status-rejeitada';
+        html += `<tr><td>${c.nome}</td><td>${c.especialidade || 'Geral'}</td><td class="${cls}">${c.status}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function renderConsultorNovaConsulta() {
+    const container = document.getElementById('consultorDynamicArea');
+    let html = `
+        <h3 style="color:var(--primary);">📋 Nova Consulta</h3>
+        <div style="background:#1a1a1a; border-radius:16px; padding:20px; border:1px solid var(--gray-border); margin-bottom:20px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div><label style="color:var(--gray-text);">Nome</label><input type="text" placeholder="Nome do cliente" style="width:100%; padding:10px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;"></div>
+                <div><label style="color:var(--gray-text);">Telefone</label><input type="text" placeholder="Telefone" style="width:100%; padding:10px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;"></div>
+                <div><label style="color:var(--gray-text);">Data</label><input type="date" style="width:100%; padding:10px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;"></div>
+                <div><label style="color:var(--gray-text);">Hora</label><input type="time" style="width:100%; padding:10px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;"></div>
+                <div style="grid-column: span 2;">
+                    <label style="color:var(--gray-text);">Descrição</label>
+                    <textarea rows="2" placeholder="Motivo da consulta..." style="width:100%; padding:10px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;"></textarea>
+                </div>
+            </div>
+            <button class="btn-modal-primary" style="margin-top:16px; width:100%;" onclick="adicionarConsulta()">Adicionar Consulta</button>
+        </div>
+        <h4 style="color:var(--gray-text); margin-bottom:12px;">Consultas Agendadas</h4>
+        <div style="overflow-x:auto;">
+            <table class="admin-table">
+                <thead><tr><th>Cliente</th><th>Data</th><th>Hora</th><th>Status</th><th>Ações</th></tr></thead>
+                <tbody id="consultorConsultasBody">
+                </tbody>
+            </table>
+        </div>
+    `;
+    container.innerHTML = html;
+    renderConsultorConsultasTable();
+}
+
+let consultorConsultas = [
+    { id: 1, cliente: "Ana Santos", data: "2026-06-20", hora: "10:00", status: "Pendente" },
+    { id: 2, cliente: "Carlos Mendes", data: "2026-06-22", hora: "14:30", status: "Confirmada" }
+];
+let nextConsultaId = 3;
+
+function renderConsultorConsultasTable() {
+    const tbody = document.getElementById('consultorConsultasBody');
+    if(!tbody) return;
+    tbody.innerHTML = consultorConsultas.map(c => `
+        <tr>
+            <td>${c.cliente}</td>
+            <td>${c.data}</td>
+            <td>${c.hora}</td>
+            <td><span class="${c.status === 'Confirmada' ? 'status-marcada' : 'status-pendente'}">${c.status}</span></td>
+            <td>
+                <button class="action-btn btn-confirmar" onclick="confirmarConsultaConsultor(${c.id})">Confirmar</button>
+                <button class="action-btn btn-reagendar" onclick="reagendarConsultaConsultor(${c.id})">Reagendar</button>
+                <button class="action-btn btn-excluir" onclick="excluirConsultaConsultor(${c.id})">Excluir</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function adicionarConsulta() {
+    const container = document.getElementById('consultorDynamicArea');
+    const inputs = container.querySelectorAll('input');
+    const nome = inputs[0]?.value.trim();
+    const data = inputs[2]?.value;
+    const hora = inputs[3]?.value;
+    if(!nome || !data || !hora) {
+        alert('Preencha nome, data e hora!');
+        return;
+    }
+    consultorConsultas.push({ id: nextConsultaId++, cliente: nome, data, hora, status: 'Pendente' });
+    renderConsultorConsultasTable();
+    inputs.forEach(inp => inp.value = '');
+    container.querySelector('textarea').value = '';
+    alert('Consulta adicionada com sucesso!');
+}
+
+function confirmarConsultaConsultor(id) {
+    const consulta = consultorConsultas.find(c => c.id === id);
+    if(consulta) {
+        consulta.status = consulta.status === 'Confirmada' ? 'Pendente' : 'Confirmada';
+        renderConsultorConsultasTable();
+        alert(`Consulta ${consulta.status === 'Confirmada' ? 'confirmada' : 'pendente'}!`);
+    }
+}
+
+function reagendarConsultaConsultor(id) {
+    const consulta = consultorConsultas.find(c => c.id === id);
+    if(!consulta) return;
+    const novaData = prompt('Nova data (YYYY-MM-DD):', consulta.data);
+    const novaHora = prompt('Nova hora (HH:MM):', consulta.hora);
+    if(novaData) consulta.data = novaData;
+    if(novaHora) consulta.hora = novaHora;
+    consulta.status = 'Remarcada';
+    renderConsultorConsultasTable();
+    alert('Consulta reagendada!');
+}
+
+function excluirConsultaConsultor(id) {
+    if(confirm('Tem certeza que deseja excluir esta consulta?')) {
+        consultorConsultas = consultorConsultas.filter(c => c.id !== id);
+        renderConsultorConsultasTable();
+        alert('Consulta excluída!');
+    }
+}
+
+// ===================================================================
+// UTENTE - FUNÇÕES
+// ===================================================================
+function renderUtenteMarcarConsulta() {
+    const container = document.getElementById('utenteDynamicArea');
+    container.innerHTML = `
+        <h3 style="color:var(--primary);">📅 Marcar Consulta</h3>
+        <div style="background:#1a1a1a; border-radius:16px; padding:20px; border:1px solid var(--gray-border);">
+            <input type="text" id="utenteNome" placeholder="Nome completo" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <input type="text" id="utenteTelefone" placeholder="Telefone" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <input type="email" id="utenteEmail" placeholder="Email" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <select id="utenteEspecialidade" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+                <option value="">Selecione a especialidade</option>
+                <option>Direito Civil</option><option>Direito Penal</option><option>Direito do Trabalho</option><option>Direito de Família</option>
+            </select>
+            <input type="date" id="utenteData" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <input type="time" id="utenteHora" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <button class="btn-modal-primary" onclick="alert('Consulta solicitada com sucesso!')" style="width:100%;">Solicitar Consulta</button>
+        </div>
+    `;
+}
+
+function renderUtenteVerStatus() {
+    const container = document.getElementById('utenteDynamicArea');
+    let html = `<h3 style="color:var(--primary);">📊 Minhas Consultas</h3><div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Nome</th><th>Especialidade</th><th>Status</th></tr></thead><tbody>`;
+    const minhas = consultasStatus.filter(c => c.nome === 'João Silva' || c.nome === 'Maria Santos');
+    if(minhas.length === 0) {
+        html += `<tr><td colspan="3" style="text-align:center; color:var(--gray-text);">Nenhuma consulta encontrada.</td></tr>`;
+    } else {
+        minhas.forEach(c => {
+            let cls = '';
+            if(c.status === 'Solicitação Marcada') cls = 'status-marcada';
+            else if(c.status === 'Solicitação Pendente') cls = 'status-pendente';
+            else if(c.status === 'Solicitação Remarcada') cls = 'status-remarcada';
+            else if(c.status === 'Solicitação Rejeitada') cls = 'status-rejeitada';
+            html += `<tr><td>${c.nome}</td><td>${c.especialidade || 'Geral'}</td><td class="${cls}">${c.status}</td></tr>`;
+        });
+    }
+    html += `</tbody></table></div>`;
+    container.innerHTML = html;
+}
+
+function renderUtenteSolicitarMentoria() {
+    const container = document.getElementById('utenteDynamicArea');
+    container.innerHTML = `
+        <h3 style="color:var(--primary);">🧑‍🏫 Solicitar Mentoria</h3>
+        <div style="background:#1a1a1a; border-radius:16px; padding:20px; border:1px solid var(--gray-border);">
+            <input type="text" id="mentoriaNome" placeholder="Nome completo" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <input type="text" id="mentoriaTelefone" placeholder="Telefone" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <input type="email" id="mentoriaEmail" placeholder="Email" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+            <select id="mentoriaArea" style="width:100%; padding:10px; margin-bottom:12px; background:#000; border:1px solid var(--gray-border); border-radius:12px; color:#fff;">
+                <option value="">Selecione a área</option>
+                <option>Carreira Jurídica</option><option>Prática Forense</option><option>Preparação para Concursos</option>
+            </select>
+            <button class="btn-modal-primary" onclick="alert('Mentoria solicitada com sucesso!')" style="width:100%;">Solicitar Mentoria</button>
+        </div>
+    `;
+}
+
+// ===================================================================
+// DEBATES - COM VALIDAÇÃO, EDIÇÃO E EXCLUSÃO
+// ===================================================================
+function updateNotificationBadge() {
+    document.getElementById('notificationCount').innerText = debates.length;
+    const listContainer = document.getElementById('notificationList');
+    listContainer.innerHTML = debates.map((d, idx) => `
+        <div class="notification-item">
+            <div class="notification-title">${d.title}</div>
+            <div class="notification-theme">${d.theme} | Criador: ${d.creator}</div>
+            <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="action-btn btn-validate" onclick="validarDebate(${idx})">Validar</button>
+                <button class="action-btn btn-edit" onclick="editarDebate(${idx})">Editar</button>
+                <button class="action-btn btn-remove" onclick="excluirDebate(${idx})">Excluir</button>
+            </div>
+            <div id="debateActions_${idx}" style="margin-top:6px;"></div>
+        </div>
+    `).join('');
+}
+
+function validarDebate(idx) {
+    const debate = debates[idx];
+    if(!debate) return;
+    const actionDiv = document.getElementById(`debateActions_${idx}`);
+    actionDiv.innerHTML = `
+        <button class="action-btn btn-moderar" onclick="moderarDebate(${idx})">Moderar</button>
+        <button class="action-btn btn-nao-moderar" onclick="naoModerarDebate(${idx})">Não moderar</button>
+    `;
+    alert(`Debate "${debate.title}" validado. Escolha uma opção de moderação.`);
+}
+
+function moderarDebate(idx) {
+    const debate = debates[idx];
+    if(!debate) return;
+    debate.moderador = 'Administrador';
+    alert(`Debate "${debate.title}" agora é moderado pelo Administrador.`);
+    document.getElementById(`debateActions_${idx}`).innerHTML = '<span style="color:var(--success);">✅ Moderado pelo Admin</span>';
+}
+
+function naoModerarDebate(idx) {
+    const debate = debates[idx];
+    if(!debate) return;
+    debate.moderador = debate.creator || 'Criador';
+    alert(`Debate "${debate.title}" permanece moderado pelo criador (${debate.moderador}).`);
+    document.getElementById(`debateActions_${idx}`).innerHTML = '<span style="color:var(--warning);">⏳ Criador mantém moderação</span>';
+}
+
+function editarDebate(idx) {
+    const debate = debates[idx];
+    if(!debate) return;
+    const novoTitle = prompt('Novo título:', debate.title);
+    const novoTheme = prompt('Novo tema:', debate.theme);
+    if(novoTitle) debate.title = novoTitle;
+    if(novoTheme) debate.theme = novoTheme;
+    updateNotificationBadge();
+    alert('Debate atualizado!');
+}
+
+function excluirDebate(idx) {
+    if(confirm('Tem certeza que deseja excluir este debate?')) {
+        debates.splice(idx, 1);
+        updateNotificationBadge();
+        alert('Debate excluído!');
+    }
+}
+
+function criarDebate() {
+    const title = document.getElementById('eventTitle').value;
+    const theme = document.getElementById('eventTheme').value;
+    if(title && theme) {
+        debates.push({ 
+            title, 
+            theme, 
+            desc: document.getElementById('eventDesc').value, 
+            creator: 'Admin', 
+            messages: [],
+            moderador: null
+        });
+        updateNotificationBadge();
+        closeModal('debateModal');
+        document.getElementById('eventTitle').value = '';
+        document.getElementById('eventTheme').value = '';
+        document.getElementById('eventDesc').value = '';
+        document.getElementById('eventDate').value = '';
+        document.getElementById('eventTime').value = '';
+        alert('Debate criado com sucesso!');
+    } else { alert('Preencha título e tema!'); }
+}
+
+// ===================================================================
+// EVENTOS - CLICKS E INICIALIZAÇÃO
+// ===================================================================
+document.addEventListener('click', function(e) {
+    if(e.target.classList && e.target.classList.contains('modal-overlay')) closeModals();
+    if(!e.target.closest('.nav-item')) document.querySelectorAll('.submenu').forEach(s => s.classList.remove('active'));
+});
+
+renderNews();
+renderUserListAll();
+updateNotificationBadge();
+</script>
+</body>
+</html>
